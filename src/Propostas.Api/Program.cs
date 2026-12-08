@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("Postgres")
     ?? throw new InvalidOperationException("ConnectionStrings:Postgres nao configurada.");
 builder.Services.AddPersistencia(connectionString);
+builder.Services.AddProvedorDadosScore();
 
 var app = builder.Build();
 
